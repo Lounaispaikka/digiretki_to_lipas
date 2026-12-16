@@ -695,6 +695,11 @@ käytetty generatiivista tekoälyä (Claude, Anthropic). Tekijä on lukenut
 tekoälyn tuottaman tekstin, varmistanut sen oikeellisuuden ja vastaa ohjeen
 sisällöstä.*
 
+*Lisenssi: ohjeen teksti ja kaavio [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi){rel="license"}.
+Kansikuva, logot ja Lipas-kuvakaappaukset eivät kuulu lisenssin piiriin.
+Viittausehdotus: Digiretki-hanke, Lauri Koivunen (2026): Retkeilykohteiden
+massatiedonsiirto Lipakseen. <https://lounaispaikka.github.io/digiretki_to_lipas/>*
+
 *Anna palautetta ohjeesta: [GitHub-issue](https://github.com/Lounaispaikka/digiretki_to_lipas/issues/new)
 tai <info@lounaistieto.fi> / <lauri.koivunen@utu.fi>.*
 

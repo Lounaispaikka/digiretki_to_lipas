@@ -58,7 +58,9 @@ uv run jupyter lab
  
 ## License
 
-MIT — see [LICENSE](LICENSE.md).
+Code: MIT — see [LICENSE](LICENSE.md).
+
+The Finnish guide in [`docs/`](docs/) (text and diagram): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — attribution: *Digiretki-hanke, Lauri Koivunen (2026): Retkeilykohteiden massatiedonsiirto Lipakseen.* The cover photo, logos and Lipas screenshots are not covered by the licence.
 
 ## Acknowledgements
 
