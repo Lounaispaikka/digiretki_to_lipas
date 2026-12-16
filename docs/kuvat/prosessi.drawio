@@ -55,6 +55,10 @@
         </mxCell>
         <mxCell id="eDB" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;" edge="1" parent="1" source="DB" target="B"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="eIDB" value="lipas_id" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;dashed=1;strokeColor=#888888;fontColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="I" target="DB"><mxGeometry x="0.8" relative="1" as="geometry" /></mxCell>
+        <mxCell id="LDB" value="&lt;b&gt;Lipas-tietokanta&lt;/b&gt;&lt;br&gt;lipas.fi" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="250" width="110" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eFLDB" value="vedokset" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="F" target="LDB"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="eAB" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;" edge="1" parent="1" source="A" target="B"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="eBC" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;" edge="1" parent="1" source="B" target="C"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="eCD" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=1.5;" edge="1" parent="1" source="C" target="D"><mxGeometry relative="1" as="geometry" /></mxCell>
