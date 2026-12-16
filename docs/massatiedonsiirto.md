@@ -118,6 +118,17 @@ Lisäksi kannattaa ottaa mukaan kaikki muu olemassa oleva tieto:
 lisätiedot/kuvaus, verkkosivu, omistaja, ylläpitäjä, yhteystiedot ja
 esteettömyystiedot.
 
+Vinkki esteettömyystiedoista: esteettömyys täytetään Lipaksessa
+Ulkoilutietopalvelu-välilehdellä (ks.
+[*Erityishuomiot: Luontoon.fi*](#luontoon.fi-ulkoilutietopalvelu-tiedot)).
+Alueille ja pistekohteille on yksi *Esteettömyys*-kuvaus. Reiteille on sen
+sijaan *Esteettömyysluokittelu* (esteetön / vaativa esteetön / esteellinen)
+ja kuvaukset vammaryhmittäin: liikuntavammaiset, kuurot ja
+kuulovammaiset, näkövammaiset sekä kehitysvammaiset. Jos omassa
+aineistossa reitin esteettömyys on yhtenä tekstinä, se kannattaa jakaa
+näihin osiin. Luokista kerrotaan Luontoon.fi:n artikkelissa
+[Esteettömyys luontokohteilla](https://www.luontoon.fi/fi/artikkelit/esteettomyys-luontokohteilla).
+
 ## Vaihe 3: Tarkista, ettei kohde ole jo Lipaksessa (kopioiden poisto)
 
 Sama laavu ei saa päätyä Lipakseen kahteen kertaan.
@@ -433,7 +444,12 @@ Jokaisella rivillä on oltava **joko** `lipas_type_code` **tai**
 
 ## Laajempi pisteaineisto (Virma, syyskuu 2025)
 
-Virman pistekohteista lähetettiin laajempi taulukko:
+Virman pistekohteista lähetettiin laajempi taulukko. Kaikille sarakkeille
+ei ole vastaavaa kenttää Lipaksen perustiedoissa (ks.
+vastaavuustaulukko yllä), esim. esteettömyys- ja varustetiedoille.
+Sovi Lipas-ylläpidon kanssa, mitkä sarakkeet tuodaan. Muut tiedot voi
+lisätä jälkikäteen Lipaksen käyttöliittymässä tai yhdistää ennen
+lähettämistä lisätietoihin.
 
 | Sarake(t) | Sisältö |
 |---|---|
@@ -635,6 +651,9 @@ kohdassa *LIPAS-tiedonsyöttö kansalliseen ulkoilutietopalveluun
 - **Lajikohtaiset ohjeet** pyöräilyyn, melontaan ja vapaa-ajan
   kalastukseen.
 - **Ohjevideot** [Lipasinfon YouTube-kanavalla](https://www.youtube.com/channel/UC-QFmRIY1qYPXX79m23JC4g).
+
+Myös esteettömyystiedot täytetään tällä välilehdellä (ks.
+[vinkki vaiheessa 2](#vaihe-2-kokoa-kohteet-yhteen-taulukkoon)).
 
 Huomaa erityisesti, että vain *Aktiivinen*-tilaiset UTP-tiedot siirtyvät
 eteenpäin. *Luonnos*-tilaiset eivät näy Luontoon.fi:ssä.
