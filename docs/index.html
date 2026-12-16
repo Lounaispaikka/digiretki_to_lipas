@@ -131,9 +131,9 @@ Luokittele kohteet Lipaksen tyyppeihin</a></li>
 <li><a href="#vaihe-5-täytä-sijainnit-ja-kerro-koordinaatisto"
 id="toc-vaihe-5-täytä-sijainnit-ja-kerro-koordinaatisto">Vaihe 5: Täytä
 sijainnit ja kerro koordinaatisto</a></li>
-<li><a href="#vaihe-6-tallenna-csv-tiedostoksi"
-id="toc-vaihe-6-tallenna-csv-tiedostoksi">Vaihe 6: Tallenna
-CSV-tiedostoksi</a></li>
+<li><a href="#vaihe-6-tallenna-taulukko-lähetysmuotoon"
+id="toc-vaihe-6-tallenna-taulukko-lähetysmuotoon">Vaihe 6: Tallenna
+taulukko lähetysmuotoon</a></li>
 <li><a href="#vaihe-7-lähetä-aineisto-lipas-ylläpidolle"
 id="toc-vaihe-7-lähetä-aineisto-lipas-ylläpidolle">Vaihe 7: Lähetä
 aineisto Lipas-ylläpidolle</a></li>
@@ -188,6 +188,10 @@ lisenssi</a></li>
 href="massatiedonsiirto.md" class="lataa">Markdown-lähdetiedosto</a> <a
 href="https://github.com/Lounaispaikka/digiretki_to_lipas"
 class="lataa">GitHub-projekti</a></p>
+<div class="vain-tulostus">
+<p>Ajantasainen versio: <a
+href="https://lounaispaikka.github.io/digiretki_to_lipas/">https://lounaispaikka.github.io/digiretki_to_lipas/</a></p>
+</div>
 <h1 id="kenelle-ohje-on-tarkoitettu">Kenelle ohje on tarkoitettu?</h1>
 <p>Tämä ohje on kirjoitettu henkilöille, joilla on hallussaan
 <strong>useita retkeilykohteita tai -reittejä</strong> (esim. kymmeniä
@@ -451,11 +455,13 @@ paikkatietoasiantuntijaa muuntamaan se toiseen näistä.</p>
 <code>MULTILINESTRING ((222788 6734427, 222820 6734404, ...))</code>).
 Tämä vaatii yleensä paikkatieto-ohjelman (QGIS) – pyydä tähän apua.</li>
 </ul>
-<h2 id="vaihe-6-tallenna-csv-tiedostoksi">Vaihe 6: Tallenna
-CSV-tiedostoksi</h2>
+<h2 id="vaihe-6-tallenna-taulukko-lähetysmuotoon">Vaihe 6: Tallenna
+taulukko lähetysmuotoon</h2>
 <ul>
 <li>Tallenna taulukko muodossa <strong>CSV, merkistö UTF-8</strong>,
 erottimena pilkku.</li>
+<li>Kysy ensin Lipas-ylläpidolta, jos haluat lähettää aineiston muussa
+muodossa, kuten xlsx-tiedostona, GeoJSONina tai GeoPackagena.</li>
 <li>Ensimmäisellä rivillä sarakkeiden nimet (ks. luku
 <em>Sarakkeet</em>).</li>
 <li>Tyhjä solu = tietoa ei ole. Älä kirjoita soluihin “ei tietoa”
@@ -1059,9 +1065,9 @@ Vedoksia ei tuoda, vaan kohde näkyy vasta, kun se on julkaistu
 Lipaksessa.</li>
 <li><strong>Omasta järjestelmästä Lipakseen (kirjoitus):</strong>
 Lipaksessa <strong>ei ole avointa rajapintaa tietojen
-muuttamiseen</strong>. Omassa järjestelmässä tehdyt muutokset on vietävä
-Lipakseen käsin Lipaksen käyttöliittymässä, tai suurempina erinä uutena
-massasiirtona.</li>
+muuttamiseen</strong> (tilanne 2026). Omassa järjestelmässä tehdyt
+muutokset on vietävä Lipakseen käsin Lipaksen käyttöliittymässä, tai
+suurempina erinä uutena massasiirtona.</li>
 </ul>
 <p>Toimintatapa (ks. myös <a
 href="https://github.com/Lounaispaikka/digiretki_to_lipas">digiretki_to_lipas</a>-dokumentaatio):</p>
@@ -1300,6 +1306,12 @@ Metsähallitukselle ohjauksesta.</em></p>
 on käytetty generatiivista tekoälyä (Claude, Anthropic). Tekijä on
 lukenut tekoälyn tuottaman tekstin, varmistanut sen oikeellisuuden ja
 vastaa ohjeen sisällöstä.</em></p>
+<p><em>Anna palautetta ohjeesta: <a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas/issues/new">GitHub-issue</a>
+tai <a href="mailto:info@lounaistieto.fi"
+class="email">info@lounaistieto.fi</a> / <a
+href="mailto:lauri.koivunen@utu.fi"
+class="email">lauri.koivunen@utu.fi</a>.</em></p>
 <p><img src="kuvat/eu.png" style="width:45.0%"
 alt="Euroopan unionin osarahoittama" /> </p>
 </div>

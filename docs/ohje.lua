@@ -40,7 +40,7 @@ function Pandoc(doc)
       if latex and div.classes:includes('loppu') then
         local out = pandoc.List{
           pandoc.RawBlock('latex',
-            '\\vfill\n\\noindent\\begin{minipage}{\\textwidth}\\setlength{\\parskip}{0.6em}')
+            '\\vfill\n\\noindent\\begin{minipage}{\\textwidth}\\small\\setlength{\\parskip}{0.5em}')
         }
         out:extend(div.content)
         out:insert(pandoc.RawBlock('latex', '\\end{minipage}'))
@@ -58,6 +58,17 @@ function Pandoc(doc)
       pandoc.Attr('', {'banner'})) }
   end
   doc.meta['include-before'] = pandoc.MetaBlocks{ banner }
+  -- latest version: footnote on the date in PDF, print-only note in HTML
+  local url = 'https://lounaispaikka.github.io/digiretki_to_lipas/'
+  local note = pandoc.Inlines{ pandoc.Str('Ajantasainen'), pandoc.Space(),
+    pandoc.Str('versio:'), pandoc.Space(), pandoc.Link(url, url) }
+  if latex then
+    local d = pandoc.Inlines(doc.meta.date or {})
+    d:insert(pandoc.Note{ pandoc.Para(note) })
+    doc.meta.date = pandoc.MetaInlines(d)
+  else
+    doc.blocks:insert(1, pandoc.Div(pandoc.Para(note), pandoc.Attr('', {'vain-tulostus'})))
+  end
   if not latex then
     local function btn(text, href)
       return pandoc.Link(text, href, '', pandoc.Attr('', {'lataa'}))

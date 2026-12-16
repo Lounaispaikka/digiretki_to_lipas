@@ -36,3 +36,5 @@ div.loppu img { max-width: 320px; }
 .lataa { display: inline-block; margin: .3rem .6rem .3rem 0; padding: .45rem .9rem;
   background: var(--sininen); color: #fff; text-decoration: none; border-radius: 6px; }
 @media print { nav#TOC, .lataa { display: none; } }
+.vain-tulostus { display: none; }
+@media print { .vain-tulostus { display: block; font-size: .9rem; } }

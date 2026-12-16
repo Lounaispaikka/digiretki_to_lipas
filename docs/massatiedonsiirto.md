@@ -211,9 +211,11 @@ paikkatietoasiantuntijaa muuntamaan se toiseen näistä.
   `MULTILINESTRING ((222788 6734427, 222820 6734404, ...))`). Tämä vaatii
   yleensä paikkatieto-ohjelman (QGIS) – pyydä tähän apua.
 
-## Vaihe 6: Tallenna CSV-tiedostoksi
+## Vaihe 6: Tallenna taulukko lähetysmuotoon
 
 - Tallenna taulukko muodossa **CSV, merkistö UTF-8**, erottimena pilkku.
+- Kysy ensin Lipas-ylläpidolta, jos haluat lähettää aineiston muussa
+  muodossa, kuten xlsx-tiedostona, GeoJSONina tai GeoPackagena.
 - Ensimmäisellä rivillä sarakkeiden nimet (ks. luku *Sarakkeet*).
 - Tyhjä solu = tietoa ei ole. Älä kirjoita soluihin "ei tietoa" tms.
 - Avaa tallennettu tiedosto vielä uudelleen ja tarkista, että ääkköset
@@ -528,7 +530,7 @@ Tekniset mahdollisuudet:
   ([virma_lipas](https://github.com/Lounaispaikka/virma_lipas)). Vedoksia
   ei tuoda, vaan kohde näkyy vasta, kun se on julkaistu Lipaksessa.
 - **Omasta järjestelmästä Lipakseen (kirjoitus):** Lipaksessa **ei ole
-  avointa rajapintaa tietojen muuttamiseen**. Omassa järjestelmässä tehdyt
+  avointa rajapintaa tietojen muuttamiseen** (tilanne 2026). Omassa järjestelmässä tehdyt
   muutokset on vietävä Lipakseen käsin Lipaksen käyttöliittymässä, tai
   suurempina erinä uutena massasiirtona.
 
@@ -692,6 +694,9 @@ tuonnista ja Metsähallitukselle ohjauksesta.*
 käytetty generatiivista tekoälyä (Claude, Anthropic). Tekijä on lukenut
 tekoälyn tuottaman tekstin, varmistanut sen oikeellisuuden ja vastaa ohjeen
 sisällöstä.*
+
+*Anna palautetta ohjeesta: [GitHub-issue](https://github.com/Lounaispaikka/digiretki_to_lipas/issues/new)
+tai <info@lounaistieto.fi> / <lauri.koivunen@utu.fi>.*
 
 ![Euroopan unionin osarahoittama](kuvat/eu.png){width=45%}\ 
 :::
