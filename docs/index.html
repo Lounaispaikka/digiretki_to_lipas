@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fi" xml:lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Lauri Koivunen, Turun yliopisto (Digiretki-hanke)" />
+  <title>Retkeilykohteiden massatiedonsiirto Lipakseen</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  
+  
+  
+  
+</head>
+<body>
+<p><img src="kuvat/digiretki_banner.svg" class="banner"
+alt="Digiretki – Digitaalisen retkeilydatan yhteentoimivuuden kehittäminen" /></p>
+<header id="title-block-header">
+<h1 class="title">Retkeilykohteiden massatiedonsiirto Lipakseen</h1>
+<p class="subtitle">Ohje kunnille, yhdistyksille ja muille kohteiden
+ylläpitäjille</p>
+<p class="author">Lauri Koivunen, Turun yliopisto (Digiretki-hanke)</p>
+<p class="date">16.12.2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Sisällys</h2>
+<ul>
+<li><a href="#kenelle-ohje-on-tarkoitettu"
+id="toc-kenelle-ohje-on-tarkoitettu">Kenelle ohje on
+tarkoitettu?</a></li>
+<li><a href="#mitä-massatiedonsiirto-käytännössä-on"
+id="toc-mitä-massatiedonsiirto-käytännössä-on">Mitä massatiedonsiirto
+käytännössä on?</a></li>
+<li><a href="#vaiheittainen-ohje"
+id="toc-vaiheittainen-ohje">Vaiheittainen ohje</a>
+<ul>
+<li><a href="#vaihe-1-rekisteröidy-lipakseen-ja-pyydä-oikeudet"
+id="toc-vaihe-1-rekisteröidy-lipakseen-ja-pyydä-oikeudet">Vaihe 1:
+Rekisteröidy Lipakseen ja pyydä oikeudet</a></li>
+<li><a href="#vaihe-2-kokoa-kohteet-yhteen-taulukkoon"
+id="toc-vaihe-2-kokoa-kohteet-yhteen-taulukkoon">Vaihe 2: Kokoa kohteet
+yhteen taulukkoon</a></li>
+<li><a
+href="#vaihe-3-tarkista-ettei-kohde-ole-jo-lipaksessa-kopioiden-poisto"
+id="toc-vaihe-3-tarkista-ettei-kohde-ole-jo-lipaksessa-kopioiden-poisto">Vaihe
+3: Tarkista, ettei kohde ole jo Lipaksessa (kopioiden poisto)</a></li>
+<li><a href="#vaihe-4-luokittele-kohteet-lipaksen-tyyppeihin"
+id="toc-vaihe-4-luokittele-kohteet-lipaksen-tyyppeihin">Vaihe 4:
+Luokittele kohteet Lipaksen tyyppeihin</a></li>
+<li><a href="#vaihe-5-täytä-sijainnit-ja-kerro-koordinaatisto"
+id="toc-vaihe-5-täytä-sijainnit-ja-kerro-koordinaatisto">Vaihe 5: Täytä
+sijainnit ja kerro koordinaatisto</a></li>
+<li><a href="#vaihe-6-tallenna-csv-tiedostoksi"
+id="toc-vaihe-6-tallenna-csv-tiedostoksi">Vaihe 6: Tallenna
+CSV-tiedostoksi</a></li>
+<li><a href="#vaihe-7-lähetä-aineisto-lipas-ylläpidolle"
+id="toc-vaihe-7-lähetä-aineisto-lipas-ylläpidolle">Vaihe 7: Lähetä
+aineisto Lipas-ylläpidolle</a></li>
+<li><a href="#vaihe-8-tarkista-vedokset-ja-julkaise"
+id="toc-vaihe-8-tarkista-vedokset-ja-julkaise">Vaihe 8: Tarkista
+vedokset ja julkaise</a></li>
+<li><a href="#vaihe-9-tallenna-lipas-tunnisteet-omaan-aineistoosi"
+id="toc-vaihe-9-tallenna-lipas-tunnisteet-omaan-aineistoosi">Vaihe 9:
+Tallenna Lipas-tunnisteet omaan aineistoosi</a></li>
+<li><a href="#ylläpito-jatkossa-lipaksen-omat-ohjeet-ja-koulutukset"
+id="toc-ylläpito-jatkossa-lipaksen-omat-ohjeet-ja-koulutukset">Ylläpito
+jatkossa: Lipaksen omat ohjeet ja koulutukset</a></li>
+</ul></li>
+<li><a href="#miten-lipas-käsittelee-csv-tiedoston"
+id="toc-miten-lipas-käsittelee-csv-tiedoston">Miten Lipas käsittelee
+CSV-tiedoston?</a></li>
+<li><a href="#sarakkeet" id="toc-sarakkeet">Sarakkeet</a>
+<ul>
+<li><a href="#lipaksen-oma-tietomalli-kehittäjille"
+id="toc-lipaksen-oma-tietomalli-kehittäjille">Lipaksen oma tietomalli
+(kehittäjille)</a></li>
+<li><a href="#pisteaineisto-esimerkki"
+id="toc-pisteaineisto-esimerkki">Pisteaineisto-esimerkki</a></li>
+<li><a href="#laajempi-pisteaineisto-virma-syyskuu-2025"
+id="toc-laajempi-pisteaineisto-virma-syyskuu-2025">Laajempi
+pisteaineisto (Virma, syyskuu 2025)</a></li>
+<li><a href="#reittiaineisto-virma-maaliskuu-2026"
+id="toc-reittiaineisto-virma-maaliskuu-2026">Reittiaineisto (Virma,
+maaliskuu 2026)</a></li>
+</ul></li>
+<li><a href="#tarkistuslista"
+id="toc-tarkistuslista">Tarkistuslista</a></li>
+<li><a href="#erityishuomiot" id="toc-erityishuomiot">Erityishuomiot</a>
+<ul>
+<li><a href="#kaksisuuntainen-ylläpito-oma-järjestelmä-tietolähteenä"
+id="toc-kaksisuuntainen-ylläpito-oma-järjestelmä-tietolähteenä">Kaksisuuntainen
+ylläpito: oma järjestelmä tietolähteenä</a></li>
+<li><a href="#kunta-ja-kuntarajat" id="toc-kunta-ja-kuntarajat">Kunta ja
+kuntarajat</a></li>
+<li><a href="#kohteiden-näyttäminen-omilla-verkkosivuilla"
+id="toc-kohteiden-näyttäminen-omilla-verkkosivuilla">Kohteiden
+näyttäminen omilla verkkosivuilla</a></li>
+<li><a href="#luontoon.fi-ulkoilutietopalvelu-tiedot"
+id="toc-luontoon.fi-ulkoilutietopalvelu-tiedot">Luontoon.fi:
+Ulkoilutietopalvelu-tiedot</a></li>
+<li><a href="#kuvat-ja-lisenssi" id="toc-kuvat-ja-lisenssi">Kuvat ja
+lisenssi</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="massatiedonsiirto.pdf" class="lataa">Lataa PDF</a> <a
+href="massatiedonsiirto.md" class="lataa">Markdown-lähdetiedosto</a> <a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas"
+class="lataa">GitHub-projekti</a></p>
+<h1 id="kenelle-ohje-on-tarkoitettu">Kenelle ohje on tarkoitettu?</h1>
+<p>Tämä ohje on kirjoitettu henkilöille, joilla on hallussaan
+<strong>useita retkeilykohteita tai -reittejä</strong> (esim. kymmeniä
+tai satoja laavuja, opastauluja, pysäköintipaikkoja tai luontopolkuja)
+ja jotka haluavat ne kerralla näkyviin valtakunnalliseen <a
+href="https://www.lipas.fi/">Lipas</a>-järjestelmään ja sitä kautta <a
+href="https://www.luontoon.fi/">Luontoon.fi</a>-palveluun.</p>
+<p><strong>Vaatimukset:</strong></p>
+<ul>
+<li>taulukkolaskentaohjelman (Excel, LibreOffice Calc) perustaidot</li>
+<li>tarvittaessa apua paikkatietoasiantuntijalta (esim. QGIS tai
+Python).</li>
+</ul>
+<p><em>Jos kohteita on vain muutama, ne kannattaa lisätä suoraan
+Lipaksen käyttöliittymässä (lipas.fi) – massatiedonsiirto on järkevä
+vasta, kun käsin syöttäminen olisi liian työlästä.</em></p>
+<h1 id="mitä-massatiedonsiirto-käytännössä-on">Mitä massatiedonsiirto
+käytännössä on?</h1>
+<p>Massatiedonsiirto on <a
+href="https://tt.utu.fi/sweng/digiretki-fi/">Digiretki-hankkeessa</a>
+käytetty ja todettu toimintatapa:</p>
+<ol type="1">
+<li>Kohteiden ylläpitäjä kokoaa kohteet <strong>yhteen
+CSV-taulukkoon</strong> sovitulla rakenteella. (piste- ja reittikohteet
+voivat olla kuitenkin erikseen)</li>
+<li>Taulukko lähetetään <strong>sähköpostilla Lipas-ylläpidolle</strong>
+(Jyväskylän yliopisto, <code>lipasinfo@jyu.fi</code>).</li>
+<li>Lipas-ylläpito tuo kohteet järjestelmään <strong>vedoksina</strong>
+(ei vielä julkisia) ja palauttaa taulukon, jossa jokaisen kohteen oma
+tunniste on yhdistetty uuteen Lipas-tunnisteeseen.</li>
+<li>Ylläpitäjä <strong>tarkistaa ja viimeistelee</strong> vedokset
+Lipaksessa ja julkaisee ne. Tämän jälkeen kohteita ylläpidetään suoraan
+Lipaksessa.</li>
+</ol>
+<p>Kulku on esitetty kaaviona <a href="#fig-prosessi">kuvassa 1</a>.</p>
+<figure id="fig-prosessi">
+<img src="kuvat/prosessi.svg" style="height:66.0%"
+alt="Massatiedonsiirron kulku." />
+<figcaption>Kuva 1: Massatiedonsiirron kulku.</figcaption>
+</figure>
+<p>Digiretki-hankkeessa tällä tavalla siirrettiin
+Varsinais-Suomesta:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Siirto</th>
+<th>Aineisto</th>
+<th>Lopputulos Lipaksessa (syksy 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>syys–joulukuu 2025</td>
+<td>Virma-pistekohteet: 1319, joista 277 jo Lipaksessa → n. 1000 riviä
+lähetetty</td>
+<td>yli 400 kohdetta julkaistu</td>
+</tr>
+<tr class="even">
+<td>maaliskuu 2026</td>
+<td>Virma-reitit: 566, joista n. 320 jo Lipaksessa → yli 200 riviä
+lähetetty</td>
+<td>232 reittiä vedoksina (epäonnistuneilta puuttui vielä
+Lipas-tyyppikoodi)</td>
+</tr>
+<tr class="odd">
+<td>kesä–elokuu 2026</td>
+<td>Tammireitit-pistekohteet: 351, joista n. 20 jo Lipaksessa ja 31
+kahviloita tai tilamyyntejä (ei Lipas-tyyppiä) → 291 riviä
+lähetetty</td>
+<td>44 liikuntapaikkaa ja 247 muuta kohdetta vedoksina</td>
+</tr>
+</tbody>
+</table>
+<p><strong>HUOM:</strong> Jo Lipaksessa olleet kohteet (selvät kopiot)
+tunnistettiin ja poistettiin aineistosta ennen lähettämistä
+automaatiolla. Automaatiota voinee käyttää jälkikäteenkin
+(<strong>Tarvitaan</strong>: Lipaksen takaisin lähettämä taulukko,
+python-osaaja tai mahd. tekoäly kuten Claude Code, mutta tätä ei ole
+kokeiltu). Kysy kuitenkin Lippaalta ensin ennen deduplikoimattoman
+koosteen tekoa, hyväksyvätkö he luonnoksiksi suuren määrän
+duplikaatteja.</p>
+<p>Tekniset työkalut (deduplikointi, yms.) ja niiden dokumentaatio
+löytyvät GitHubista:</p>
+<ul>
+<li><strong>Tiedonsiirtoratkaisu ja kopioiden tunnistus:</strong> <a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas"
+class="uri">https://github.com/Lounaispaikka/digiretki_to_lipas</a></li>
+<li><strong>Lipas → Virma -suunta ja ylläpito-ohjeet:</strong> <a
+href="https://github.com/Lounaispaikka/virma_lipas"
+class="uri">https://github.com/Lounaispaikka/virma_lipas</a></li>
+</ul>
+<p>GitHubin työkalut on tarkoitettu paikkatietokehittäjille. Tämä ohje
+kuvaa, miten prosessiin osallistutaan aineiston ylläpitäjän
+näkökulmasta.</p>
+<h1 id="vaiheittainen-ohje">Vaiheittainen ohje</h1>
+<h2 id="vaihe-1-rekisteröidy-lipakseen-ja-pyydä-oikeudet">Vaihe 1:
+Rekisteröidy Lipakseen ja pyydä oikeudet</h2>
+<ul>
+<li>Luo käyttäjätunnus osoitteessa <a
+href="https://www.lipas.fi/rekisteroidy"
+class="uri">https://www.lipas.fi/rekisteroidy</a> (<a
+href="#fig-rekisteroidy">kuva 2</a>). Tarkemmat ohjeet tunnuksista: <a
+href="https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/ohjeet-palvelun-kayttoon-ja-tietomalli">Lipaksen
+käyttöohjeet</a>.</li>
+<li>Kerro rekisteröityessä tai sähköpostilla
+<code>lipasinfo@jyu.fi</code>, minkä kunnan tai organisaation kohteita
+aiot ylläpitää. Lipas-ylläpito lisää käyttäjällesi tarvittavat
+muokkausoikeudet.</li>
+<li>Ilman oikeuksia et pysty myöhemmin tarkistamaan ja julkaisemaan
+vedoksia (vaihe 8).</li>
+<li>Saamasi oikeudet näet kirjautuneena kohdasta <strong>Oma sivu →
+Käyttöoikeudet</strong> (<a href="#fig-kayttooikeudet">kuva 3</a>).</li>
+</ul>
+<figure id="fig-rekisteroidy">
+<img src="kuvat/lipas_rekisteroidy.png" style="width:70.0%"
+alt="Lipaksen rekisteröitymissivu. Rekisteröityminen alkaa sähköpostiosoitteella. (Kuvat: Lipaksen testiympäristö test.lipas.fi.)" />
+<figcaption>Kuva 2: Lipaksen rekisteröitymissivu. Rekisteröityminen
+alkaa sähköpostiosoitteella. (Kuvat: Lipaksen testiympäristö
+test.lipas.fi.)</figcaption>
+</figure>
+<figure id="fig-kayttooikeudet">
+<img src="kuvat/lipas_kayttooikeudet.png" style="width:60.0%"
+alt="Oma sivu → Käyttöoikeudet: esimerkissä käyttäjällä on muokkausoikeudet Inkoon ja Turun kohteisiin sekä ulkoilukohteiden aktiviteetteihin." />
+<figcaption>Kuva 3: Oma sivu → Käyttöoikeudet: esimerkissä käyttäjällä
+on muokkausoikeudet Inkoon ja Turun kohteisiin sekä ulkoilukohteiden
+aktiviteetteihin.</figcaption>
+</figure>
+<h2 id="vaihe-2-kokoa-kohteet-yhteen-taulukkoon">Vaihe 2: Kokoa kohteet
+yhteen taulukkoon</h2>
+<p>Aloita siitä aineistosta, joka sinulla jo on: Excel-taulukko,
+GeoPackage-tiedosto, PostGIS-tietokanta (esim. Virman lähdeaineisto),
+karttapalvelun vienti tms. Jokaiselle kohteelle tarvitaan
+<strong>vähintään</strong>:</p>
+<ul>
+<li><strong>yksilöllinen tunniste</strong> (juokseva numero riittää;
+sama numero ei saa esiintyä kahdesti),</li>
+<li><strong>nimi</strong> (Lipaksessa nimettömälle kohteelle laitetaan
+nimeksi “NIMI PUUTTUU”, joten nimi kannattaa antaa itse),</li>
+<li><strong>sijainti</strong> koordinaatteina (ks. vaihe 5),</li>
+<li><strong>kunta</strong>,</li>
+<li><strong>kohteen tyyppi</strong> (laavu, opastaulu, pysäköintialue,
+luontopolku …).</li>
+</ul>
+<p>Lisäksi kannattaa ottaa mukaan kaikki muu olemassa oleva tieto:
+lisätiedot/kuvaus, verkkosivu, omistaja, ylläpitäjä, yhteystiedot ja
+esteettömyystiedot.</p>
+<h2
+id="vaihe-3-tarkista-ettei-kohde-ole-jo-lipaksessa-kopioiden-poisto">Vaihe
+3: Tarkista, ettei kohde ole jo Lipaksessa (kopioiden poisto)</h2>
+<p>Sama laavu ei saa päätyä Lipakseen kahteen kertaan.</p>
+<ul>
+<li><strong>Pieni aineisto:</strong> etsi kohteet Lipaksen kartalta (<a
+href="https://www.lipas.fi/liikuntapaikat"
+class="uri">https://www.lipas.fi/liikuntapaikat</a>) kirjoittamalla
+hakukenttään esim. kohteen nimi tai tyyppi (kuten “laavu”) ja painamalla
+<strong>Hae</strong> (<a href="#fig-haku">kuva 4</a>). Kohdasta
+<strong>Rajaa hakua</strong> voit valita kunnan. Poista taulukosta ne
+kohteet, jotka löytyvät jo. Lisää <strong>Tila</strong>-valintaan myös
+“Vedos”, jotta näet aiemmin tuodut, vielä julkaisemattomat kohteet (ks.
+vaihe 8). Huomaa välilehdet <strong>Liikuntapaikat</strong> ja
+<strong>Muut kohteet</strong>: opastaulut, pysäköintialueet ym. löytyvät
+jälkimmäisestä.</li>
+<li><strong>Suuri aineisto:</strong> pyydä apua
+paikkatietoasiantuntijalta. Digiretki-hankkeessa kehitetty
+kopioidentunnistus (<a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas">digiretki_to_lipas</a>)
+vertaa kohteita Lipakseen sijainnin, tyypin ja nimen samankaltaisuuden
+perusteella ja jättää epäselvät tapaukset käsin tarkistettaviksi.</li>
+</ul>
+<figure id="fig-haku">
+<img src="kuvat/lipas_haku.png" style="width:90.0%"
+alt="Haku Lipaksen kartalta: hakusana “laavu”, tulokset listana ja kartalla." />
+<figcaption>Kuva 4: Haku Lipaksen kartalta: hakusana “laavu”, tulokset
+listana ja kartalla.</figcaption>
+</figure>
+<h2 id="vaihe-4-luokittele-kohteet-lipaksen-tyyppeihin">Vaihe 4:
+Luokittele kohteet Lipaksen tyyppeihin</h2>
+<p>Tämä on siirron <strong>tärkein vaihe</strong>. Kohdetta, jolle ei
+ole annettu Lipaksen tyyppiä, ei voida tuoda.</p>
+<p>Lipaksessa on kaksi kohdelajia:</p>
+<ul>
+<li><strong>Liikuntapaikat</strong> – tunnistetaan
+<strong>tyyppikoodilla</strong> (numero), esim. 301 “Laavu, kota tai
+kammi”, 302 “Tupa”, 204 “Luontotorni”. Täytä sarakkeet
+<code>lipas_type_code</code> ja <code>lipas_type_name</code>.</li>
+<li><strong>Muut kohteet</strong> (engl. <em>location of interest</em>,
+LOI) – esim. opastaulut, pysäköintialueet, tulipaikat, näköalapaikat ja
+rakennukset. Näille täytetään sarake <code>lipas_loi_type</code>
+englanninkielisellä tunnisteella, esim. <code>information-board</code>,
+<code>parking-spot</code>, <code>fire-pit</code>,
+<code>viewpoint</code>, <code>building</code>,
+<code>natural-attraction</code>.</li>
+</ul>
+<p><strong>Käytä aina ajantasaista tyyppiluetteloa.</strong> Lipaksen
+ohjesivulla (<a
+href="https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/ohjeet-palvelun-kayttoon-ja-tietomalli">Ohjeet
+LIPAS-järjestelmän käyttöön ja tietomalli</a>) kohdassa
+<em>Liikuntapaikkojen tyyppiluokittelu ja tietomallikuvaus</em> on
+ladattavissa:</p>
+<ul>
+<li><strong>Tyyppikoodit ja määritelmät suomeksi (xlsx)</strong> –
+kaikki tyyppikoodit, nimet ja kuvaukset sekä tieto siitä, onko tyyppi
+piste, reitti vai alue. Valitse <code>lipas_type_code</code> tästä
+luettelosta.</li>
+<li><strong>Tietokenttien määritelmät ja tietosisällön kuvaukset
+(tietomalli, xlsx)</strong> – mitä lisätietoja kullekin tyypille voi
+tallentaa.</li>
+</ul>
+<p>Tyyppiluokitusta päivitetään, ja osa tyypeistä poistuu käytöstä,
+joten lataa luettelo aina uudelleen ohjesivulta ennen luokittelua.</p>
+<p>Vinkkejä:</p>
+<ul>
+<li>Tee ensin <strong>muunnostaulukko</strong> omista tyypeistäsi
+Lipaksen tyyppeihin (esim. “Päivälaavu” → 301). Esimerkki Virman
+muunnostaulukosta löytyy GitHubista: <a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas/tree/main/Documentation/virma_lipas_type_mapping">virma_lipas_type_mapping</a>.</li>
+<li>LOI-tyyppien suomennokset löytyvät Lipaksen lähdekoodista (<a
+href="https://github.com/lipas-liikuntapaikat/lipas/blob/ae66c1841e0d0aa12ca11451b64f11a388b1cb0b/webapp/src/cljc/lipas/data/loi.cljc#L250">loi.cljc</a>).</li>
+<li>Tarkista luokitus huolella. Digiretki-hankkeessa muutama tupa ja
+taukopaikka päätyi Lipakseen luontotorneiksi, koska ne oli luokiteltu
+väärin jo lähtöaineistossa.</li>
+<li>Lipas saattaa muuttaa poistuvat tyypit (esim. “Rantautumispaikka” →
+“Veneilyn palvelupaikka”).</li>
+<li><strong>Reittityypit</strong> (esim. 4403
+Kävelyreitti/ulkoilureitti, 4404 Luontopolku, 4405 Retkeilyreitti) ja
+<strong>aluetyypit</strong> (esim. 1110 Liikuntapuisto) tarvitsevat
+viiva- tai aluegeometrian. Jos sinulla on vain piste, Lipas tekee
+väliaikaisen geometrian, joka pitää korjata käsin.</li>
+</ul>
+<h2 id="vaihe-5-täytä-sijainnit-ja-kerro-koordinaatisto">Vaihe 5: Täytä
+sijainnit ja kerro koordinaatisto</h2>
+<p>Lipas tallentaa sijainnit <strong>WGS84-koordinaatteina
+(EPSG:4326)</strong>, eli pituus- ja leveysasteina, ja näyttää ne
+kartalla ETRS-TM35FIN-koordinaatistossa (EPSG:3067). Lipas-ylläpito osaa
+muuntaa kumman tahansa, joten <strong>älä muunna koordinaatteja
+itse</strong>, jos ne ovat jo jommassakummassa:</p>
+<ul>
+<li><strong>WGS84 (EPSG:4326)</strong> – GPS-laitteiden,
+karttasovellusten ja Lipaksen oma tallennusmuoto (Katso: <a
+href="https://en.wikipedia.org/wiki/GeoJSON">GeoJSON</a>). Arvot ovat
+asteita, esim. <code>lon = 22.62</code>, <code>lat = 60.50</code>.</li>
+<li><strong>ETRS-TM35FIN (EPSG:3067)</strong> – Maanmittauslaitoksen
+karttojen ja useimpien kuntien paikkatietojen koordinaatisto. Arvot ovat
+metrejä, esim. Paimiossa <code>x = 265703</code>,
+<code>y = 6710597</code>. Digiretki-hankkeen aineistot lähetettiin tässä
+muodossa, koska Virma käyttää sitä.</li>
+</ul>
+<p>Kerro käytetty koordinaatisto aina lähetysviestissä (vaihe 7). Jos
+aineistosi on jossakin muussa koordinaatistossa, pyydä
+paikkatietoasiantuntijaa muuntamaan se toiseen näistä.</p>
+<ul>
+<li>Pisteelle riittävät erilliset sarakkeet (esim.
+<code>x_eureffin</code> ja <code>y_eureffin</code>, tai WGS84:ssä
+<code>lon</code> ja <code>lat</code>).</li>
+<li>Reiteille ja alueille geometria annetaan WKT-muodossa (esim.
+<code>MULTILINESTRING ((222788 6734427, 222820 6734404, ...))</code>).
+Tämä vaatii yleensä paikkatieto-ohjelman (QGIS) – pyydä tähän apua.</li>
+</ul>
+<h2 id="vaihe-6-tallenna-csv-tiedostoksi">Vaihe 6: Tallenna
+CSV-tiedostoksi</h2>
+<ul>
+<li>Tallenna taulukko muodossa <strong>CSV, merkistö UTF-8</strong>,
+erottimena pilkku.</li>
+<li>Ensimmäisellä rivillä sarakkeiden nimet (ks. luku
+<em>Sarakkeet</em>).</li>
+<li>Tyhjä solu = tietoa ei ole. Älä kirjoita soluihin “ei tietoa”
+tms.</li>
+<li>Avaa tallennettu tiedosto vielä uudelleen ja tarkista, että ääkköset
+(ä, ö, å) näkyvät oikein.</li>
+</ul>
+<h2 id="vaihe-7-lähetä-aineisto-lipas-ylläpidolle">Vaihe 7: Lähetä
+aineisto Lipas-ylläpidolle</h2>
+<p>Lähetä CSV-tiedosto osoitteeseen <code>lipasinfo@jyu.fi</code>.
+Kirjoita viestiin:</p>
+<ul>
+<li>kenen kohteita aineisto sisältää ja montako riviä siinä on,</li>
+<li><strong>lyhyt kuvaus jokaisesta sarakkeesta</strong> (hankkeessa
+tämä todettiin hyödylliseksi; mallin saat tämän ohjeen
+sarakelistoista),</li>
+<li><strong>käytetty koordinaatisto</strong> (EPSG:3067 tai WGS84 /
+EPSG:4326),</li>
+<li>pyyntö palauttaa <strong>tunnistetaulukko</strong> (oma tunniste →
+Lipas-tunniste) – näin löydät Lipaksesta oman taulukkosi vastaavuudet ja
+niiden läpikäynti systemaattisesti helpottuu,</li>
+<li>yhteystietosi kysymyksiä varten.</li>
+</ul>
+<p>Varaudu odottamaan: hankkeessa tuonti kesti <strong>viikoista kahteen
+kuukauteen</strong> Lipas-ylläpidon työtilanteesta riippuen.
+Massatuontia ei ole automatisoitu Lipaksen päässä, vaan Lipas-ylläpito
+tekee sen käsin.</p>
+<h2 id="vaihe-8-tarkista-vedokset-ja-julkaise">Vaihe 8: Tarkista
+vedokset ja julkaise</h2>
+<p>Kun Lipas ilmoittaa tuonnin valmistuneen:</p>
+<ol type="1">
+<li>Avaa <a href="https://www.lipas.fi/liikuntapaikat"
+class="uri">https://www.lipas.fi/liikuntapaikat</a> ja kirjaudu
+sisään.</li>
+<li>Avaa <strong>Rajaa hakua</strong>. Poista
+<strong>Tila</strong>-kentästä oletusvalinnat (Toiminnassa, Poistettu
+käytöstä väliaikaisesti, Suunniteltu) ja valitse tilalle vain
+<strong>Vedos</strong> (<a href="#fig-vedos">kuva 5</a>). Valitse
+tarvittaessa myös oma kuntasi. Nyt näet tuodut kohteet (ja muut
+vedokset) – liikuntapaikat ja muut kohteet omilla välilehdillään.</li>
+<li>Avaa kohde listasta ja käy tiedot läpi: nimi, tyyppi,
+<strong>kunta</strong>, sijainti, kuvaus ja yhteystiedot.</li>
+<li>Paina vasemman alakulman <strong>kynäpainiketta</strong> (muokkaa).
+Täydennä puuttuvat tiedot ja kuvat.</li>
+<li>Kun kohde on kunnossa, vaihda <strong>Liikuntapaikan tila</strong>
+-kentän arvoksi <strong>Toiminnassa</strong> ja paina
+<strong>Tallenna</strong> (<a href="#fig-tila">kuva 6</a>). Vasta
+silloin kohde näkyy Lipaksessa julkisesti. Luontoon.fi-palvelu vaatii
+lisäksi Ulkoilutietopalvelu-tietojen täyttämisen (ks. <a
+href="#luontoon.fi-ulkoilutietopalvelu-tiedot"><em>Erityishuomiot:
+Luontoon.fi</em></a>). Jos haluat perua muutokset, paina X-painiketta ja
+vahvista.</li>
+</ol>
+<figure id="fig-vedos">
+<img src="kuvat/lipas_vedos_suodatin.png" style="width:90.0%"
+alt="Rajaa hakua → Tila: vain “Vedos” valittuna. Kartalla ja listassa näkyvät vain vedokset." />
+<figcaption>Kuva 5: Rajaa hakua → Tila: vain “Vedos” valittuna. Kartalla
+ja listassa näkyvät vain vedokset.</figcaption>
+</figure>
+<figure id="fig-tila">
+<img src="kuvat/lipas_tila_muokkaus.png" style="width:70.0%"
+alt="Kohteen muokkaustila: Liikuntapaikan tila -valikosta valitaan “Toiminnassa” ja tallennetaan." />
+<figcaption>Kuva 6: Kohteen muokkaustila: Liikuntapaikan tila -valikosta
+valitaan “Toiminnassa” ja tallennetaan.</figcaption>
+</figure>
+<h2 id="vaihe-9-tallenna-lipas-tunnisteet-omaan-aineistoosi">Vaihe 9:
+Tallenna Lipas-tunnisteet omaan aineistoosi</h2>
+<p>Lipaksen palauttamassa taulukossa on jokaiselle riville uusi
+tunniste. Tallenna se omaan aineistoosi (esim. uudeksi sarakkeeksi
+<code>lipas_id</code>), niin tiedät jatkossa, mitkä kohteet on jo viety.
+<strong>Tämän jälkeen kohteita ylläpidetään suoraan Lipaksessa</strong>,
+ei enää omassa taulukossa – näin tietoja ei tarvitse ylläpitää kahdessa
+paikassa.</p>
+<h2 id="ylläpito-jatkossa-lipaksen-omat-ohjeet-ja-koulutukset">Ylläpito
+jatkossa: Lipaksen omat ohjeet ja koulutukset</h2>
+<p>Kun kohteet ovat Lipaksessa, uusien kohteiden lisääminen ja vanhojen
+päivittäminen tehdään Lipaksen omilla työkaluilla. Lipas-projekti
+(Jyväskylän yliopisto) tarjoaa tähän valmiit ohjeet ja koulutukset:</p>
+<ul>
+<li><strong>Käyttöohjeet ja tietomalli:</strong> <a
+href="https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/ohjeet-palvelun-kayttoon-ja-tietomalli">Ohjeet
+LIPAS-järjestelmän käyttöön ja tietomalli</a> – rekisteröityminen ja
+tunnukset, tiedon hakeminen, pistemäisten, reittimäisten ja aluemaisten
+kohteiden lisääminen ja muokkaaminen sekä liikuntapaikkojen
+tyyppiluokittelu.</li>
+<li><strong>Ohjeet palvelun sisällä:</strong> Lipaksen kartalla oikean
+yläkulman <strong>?</strong>-painike (Ohjeet) avaa mm. ohjeet
+<em>Tietojen lisääminen ja muokkaaminen</em>, <em>Kuvailevien tietojen
+syöttäminen ulkoilukohteille</em> ja <em>Tietomalli</em>.</li>
+<li><strong>Koulutukset:</strong> <a
+href="https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/lipas-koulutukset-ja-esittelyt">LIPAS-koulutukset
+ja esittelyt</a>. Lipas-projekti järjestää kunnille maksuttomia
+koulutuksia säännöllisesti AVI-alueittain (seuraavat keväällä 2027) sekä
+erikseen sovittuja koulutuksia – pyydä osoitteesta
+<code>lipasinfo@jyu.fi</code>.</li>
+<li><strong>Videot:</strong> <a
+href="https://www.youtube.com/channel/UC-QFmRIY1qYPXX79m23JC4g">Lipaksen
+YouTube-kanava</a>.</li>
+<li><strong>Käyttäjätuki:</strong> <code>lipasinfo@jyu.fi</code>.</li>
+</ul>
+<h1 id="miten-lipas-käsittelee-csv-tiedoston">Miten Lipas käsittelee
+CSV-tiedoston?</h1>
+<p>Hankkeen kokemusten perusteella Lipas-ylläpito tekee tuonnissa
+seuraavat asiat:</p>
+<ul>
+<li><strong>Tuonti käsin vedoksina.</strong> Kaikki kohteet viedään
+tilaan “Vedos”, jolloin ne eivät näy kartalla oletuksena eivätkä siirry
+Luontoon.fi:hin ennen tarkistusta.</li>
+<li><strong>Jako kahteen kohdelajiin.</strong> Rivit, joilla on
+<code>lipas_type_code</code>, tuodaan liikuntapaikkoina; rivit, joilla
+on vain <code>lipas_loi_type</code>, tuodaan muina kohteina (LOI).</li>
+<li><strong>Rivit ilman tyyppiä hylätään.</strong> Esim. reittisiirrossa
+8 riviä 240:stä jäi pois, koska tyyppikoodi puuttui.</li>
+<li><strong>Koordinaatit muunnetaan</strong> Lipaksen tallennusmuotoon
+WGS84:ään (Digiretki-hankkeen aineistot lähetettiin
+ETRS-TM35FIN-koordinaatistossa).</li>
+<li><strong>Kuntanimet muunnetaan kuntakoodeiksi.</strong> Jos kunta
+puuttuu, se päätellään sijainnista.</li>
+<li><strong>Poistuvat tyypit korvataan</strong> voimassa olevilla.</li>
+<li><strong>Puuttuva geometria korvataan väliaikaisella.</strong> Jos
+reitti- tai aluetyypillä on vain piste, sen ympärille tehdään pieni
+väliaikainen viiva tai alue.</li>
+<li><strong>Puuttuva nimi</strong> korvataan tekstillä “NIMI
+PUUTTUU”.</li>
+<li><strong>Kuvia ei siirretty</strong> CSV:n mukana. Ne lisätään
+Lipaksessa jälkikäteen (ks. <a
+href="#kuvat-ja-lisenssi"><em>Erityishuomiot: Kuvat ja
+lisenssi</em></a>).</li>
+<li><strong>Osoitteet</strong> puuttuivat monelta kohteelta. Ne
+kannattaa täydentää aineistoon jo ennen lähettämistä, jos
+mahdollista.</li>
+<li><strong>Paluutaulukko.</strong> Lipas palauttaa CSV-tiedoston, jossa
+oma tunniste on yhdistetty Lipas-tunnisteeseen, esim.:</li>
+</ul>
+<pre><code>source_id,object_type,lipas_id,loi_id,name
+1,loi,,62606eef-ad72-46e7-9c46-87d45ec5c650,Pysäköintialue</code></pre>
+<p>Liikuntapaikoilla tunniste on numero (<code>lipas_id</code>, esim.
+<code>619553</code>), muilla kohteilla pitkä merkkijono
+(<code>loi_id</code>). Reittisiirrossa paluutaulukko oli
+yksinkertaisesti muotoa <code>gid,lipas_id</code>, jossa
+<code>gid</code> oli lähdedatan uniikki tunniste (sitä ei tallenneta
+Lipakseen).</p>
+<h1 id="sarakkeet">Sarakkeet</h1>
+<p>Alla kuvatut sarakkeet ovat <strong>siirtotaulukon</strong> rakenne,
+eivät Lipaksen omaa tietomallia. Lipas-ylläpito muuntaa taulukon
+Lipaksen muotoon tuonnin yhteydessä.</p>
+<h2 id="lipaksen-oma-tietomalli-kehittäjille">Lipaksen oma tietomalli
+(kehittäjille)</h2>
+<p>Tämä kohta on tarkoitettu paikkatietoasiantuntijoille ja
+kehittäjille. Aineiston lähettämiseksi sitä ei tarvitse ymmärtää – voit
+siirtyä suoraan kohtaan <a
+href="#pisteaineisto-esimerkki"><em>Pisteaineisto-esimerkki</em></a>.</p>
+<p>Lipaksen tietomalli on kuvattu seuraavissa lähteissä:</p>
+<ul>
+<li><a
+href="https://github.com/lipas-liikuntapaikat/lipas/blob/master/docs/api-v2.md">LIPAS
+Data Model Primer for API V2 Users</a> (GitHub, englanniksi) –
+tietomallin pääkäsitteet: liikuntapaikat ja muut kohteet (LOI),
+tyyppikoodit, sijainti ja Ulkoilutietopalvelun lisätiedot
+(<code>activities</code>).</li>
+<li><a href="https://api.lipas.fi/v2/swagger-ui/index.html">Lipaksen
+rajapinnan Swagger-dokumentaatio</a> – kaikki kentät ja sallitut
+arvot.</li>
+<li>Lähdekoodin skeemat: <a
+href="https://github.com/lipas-liikuntapaikat/lipas/blob/master/webapp/src/cljc/lipas/schema/sports_sites.cljc">sports_sites.cljc</a>
+(liikuntapaikat) ja <a
+href="https://github.com/lipas-liikuntapaikat/lipas/blob/master/webapp/src/cljc/lipas/schema/lois.cljc">lois.cljc</a>
+(muut kohteet).</li>
+</ul>
+<p>Esimerkiksi <a
+href="https://www.lipas.fi/liikuntapaikat/618379">Juntolan laavu</a>
+näyttää rajapinnassa (<a
+href="https://api.lipas.fi/v2/sports-sites/618379"
+class="uri">https://api.lipas.fi/v2/sports-sites/618379</a>) tältä:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lipas-id&quot;</span><span class="fu">:</span> <span class="dv">618379</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Juntolan laavu&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;active&quot;</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type-code&quot;</span><span class="fu">:</span> <span class="dv">301</span> <span class="fu">},</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;owner&quot;</span><span class="fu">:</span> <span class="st">&quot;other&quot;</span><span class="fu">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;admin&quot;</span><span class="fu">:</span> <span class="st">&quot;unknown&quot;</span><span class="fu">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;www&quot;</span><span class="fu">:</span> <span class="st">&quot;http://www.paimio.fi/palvelut/ymparisto_ja_luonto/...&quot;</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="st">&quot;Laavu Paimionjoen varressa. Saavutettavissa vain vesiteitse.&quot;</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;properties&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;toilet?&quot;</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">},</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;city&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;city-code&quot;</span><span class="fu">:</span> <span class="dv">577</span> <span class="fu">},</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;address&quot;</span><span class="fu">:</span> <span class="st">&quot;Osoitteeton&quot;</span><span class="fu">,</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;postal-code&quot;</span><span class="fu">:</span> <span class="st">&quot;21530&quot;</span><span class="fu">,</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;postal-office&quot;</span><span class="fu">:</span> <span class="st">&quot;Paimio&quot;</span><span class="fu">,</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;geometries&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;FeatureCollection&quot;</span><span class="fu">,</span> <span class="dt">&quot;features&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;Feature&quot;</span><span class="fu">,</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;geometry&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;Point&quot;</span><span class="fu">,</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                      <span class="dt">&quot;coordinates&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fl">22.70345</span><span class="ot">,</span> <span class="fl">60.53581</span><span class="ot">]</span> <span class="fu">}</span> <span class="fu">}</span> <span class="ot">]</span> <span class="fu">}</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;event-date&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-02-09T12:28:45.124Z&quot;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Siirtotaulukon sarakkeet vastaavat Lipaksen kenttiä suunnilleen
+näin:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Siirtotaulukon sarake</th>
+<th>Lipaksen kenttä</th>
+<th>Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kohde</code></td>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>lipas_type_code</code></td>
+<td><code>type.type-code</code></td>
+<td>liikuntapaikat</td>
+</tr>
+<tr class="odd">
+<td><code>lipas_loi_type</code></td>
+<td><code>loi-type</code></td>
+<td>muut kohteet (LOI)</td>
+</tr>
+<tr class="even">
+<td><code>kunta</code></td>
+<td><code>location.city.city-code</code></td>
+<td>kuntanimi muunnetaan kuntakoodiksi</td>
+</tr>
+<tr class="odd">
+<td><code>x_eureffin</code>, <code>y_eureffin</code></td>
+<td><code>location.geometries</code></td>
+<td>muunnetaan WGS84:ään (lon, lat)</td>
+</tr>
+<tr class="even">
+<td><code>lisatieto</code></td>
+<td><code>comment</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>linkki</code></td>
+<td><code>www</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>omistaja</code>, <code>yllapitaja</code></td>
+<td><code>owner</code>, <code>admin</code></td>
+<td>Lipaksen omat arvot, esim. <code>city</code>, <code>other</code>,
+<code>unknown</code></td>
+</tr>
+<tr class="odd">
+<td>(ei saraketta)</td>
+<td><code>status</code></td>
+<td>tuonnissa aina <code>planning</code> (käyttöliittymässä
+<em>Vedos</em>)</td>
+</tr>
+<tr class="even">
+<td>(ei saraketta)</td>
+<td><code>properties</code></td>
+<td>tyyppikohtaiset lisätiedot, esim. <code>toilet?</code></td>
+</tr>
+<tr class="odd">
+<td>(ei saraketta)</td>
+<td><code>lipas-id</code></td>
+<td>Lipas antaa tuonnissa</td>
+</tr>
+</tbody>
+</table>
+<p>Muilla kohteilla (LOI) rakenne on suppeampi: <code>id</code>,
+<code>name</code>, <code>description</code>, <code>loi-category</code>,
+<code>loi-type</code>, <code>status</code> ja
+<code>geometries</code>.</p>
+<h2 id="pisteaineisto-esimerkki">Pisteaineisto-esimerkki</h2>
+<p>Tämä on kesäkuussa 2026 lähetetyn Tammireitit-aineiston rakenne. Se
+on helpoin malli, jos käytössä ei ole geodata-analyysiosaamista, ja
+Lipas sai sen kaikki 291 riviä tuotua.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sarake</th>
+<th>Sisältö</th>
+<th>Esimerkki</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>source_id</code></td>
+<td>oma yksilöllinen tunniste</td>
+<td><code>57</code></td>
+</tr>
+<tr class="even">
+<td><code>kohde</code></td>
+<td>kohteen nimi</td>
+<td>Parantolan polun lähtöpiste</td>
+</tr>
+<tr class="odd">
+<td><code>tyyppi</code></td>
+<td>tyyppi omassa luokituksessa</td>
+<td>Opastaulu</td>
+</tr>
+<tr class="even">
+<td><code>kunta</code></td>
+<td>kunta</td>
+<td>Paimio</td>
+</tr>
+<tr class="odd">
+<td><code>lisatieto</code></td>
+<td>lisätiedot, esim. millä reitillä kohde on</td>
+<td>Polku on n. 2 km …</td>
+</tr>
+<tr class="even">
+<td><code>linkki</code></td>
+<td>verkkosivu</td>
+<td>https://…</td>
+</tr>
+<tr class="odd">
+<td><code>lipas_type_name</code></td>
+<td>Lipas-tyypin nimi (liikuntapaikat)</td>
+<td>Laavu, kota tai kammi</td>
+</tr>
+<tr class="even">
+<td><code>lipas_type_code</code></td>
+<td>Lipas-tyyppikoodi (liikuntapaikat)</td>
+<td><code>301</code></td>
+</tr>
+<tr class="odd">
+<td><code>lipas_loi_type</code></td>
+<td>LOI-tyyppi (muut kohteet)</td>
+<td><code>information-board</code></td>
+</tr>
+<tr class="even">
+<td><code>omistaja</code></td>
+<td>omistaja</td>
+<td>Kunta</td>
+</tr>
+<tr class="odd">
+<td><code>yllapitaja</code></td>
+<td>ylläpitäjä</td>
+<td>Yksityinen / yhdistys</td>
+</tr>
+<tr class="even">
+<td><code>sijainti</code></td>
+<td>sijaintia tarkentava kuvaus</td>
+<td>Avaruuspuisto Väisälä</td>
+</tr>
+<tr class="odd">
+<td><code>x_eureffin</code></td>
+<td>itäkoordinaatti, EPSG:3067</td>
+<td><code>265703.59</code></td>
+</tr>
+<tr class="even">
+<td><code>y_eureffin</code></td>
+<td>pohjoiskoordinaatti, EPSG:3067</td>
+<td><code>6710597.13</code></td>
+</tr>
+<tr class="odd">
+<td><code>geometry</code></td>
+<td>piste WKT-muodossa (valinnainen)</td>
+<td><code>Point (265703.59 6710597.13)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisella rivillä on oltava <strong>joko</strong>
+<code>lipas_type_code</code> <strong>tai</strong>
+<code>lipas_loi_type</code>.</p>
+<h2 id="laajempi-pisteaineisto-virma-syyskuu-2025">Laajempi
+pisteaineisto (Virma, syyskuu 2025)</h2>
+<p>Virman pistekohteista lähetettiin laajempi taulukko:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sarake(t)</th>
+<th>Sisältö</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>oma tunniste</td>
+</tr>
+<tr class="even">
+<td><code>name_fi</code>, <code>name_se</code>,
+<code>name_en</code></td>
+<td>nimi kolmella kielellä</td>
+</tr>
+<tr class="odd">
+<td><code>address</code>, <code>zip</code></td>
+<td>osoite ja postinumero</td>
+</tr>
+<tr class="even">
+<td><code>municipali</code>, <code>subregion</code>,
+<code>region</code></td>
+<td>kunta, seutukunta, maakunta</td>
+</tr>
+<tr class="odd">
+<td><code>munici_nro</code>, <code>subreg_nro</code>,
+<code>region_nro</code></td>
+<td>edellisten numerotunnukset</td>
+</tr>
+<tr class="even">
+<td><code>info_fi</code>, <code>info_se</code>,
+<code>info_en</code></td>
+<td>lisätiedot</td>
+</tr>
+<tr class="odd">
+<td><code>accessibil</code></td>
+<td>esteettömyystiedot tekstinä</td>
+</tr>
+<tr class="even">
+<td><code>equipment</code></td>
+<td>varustus tekstinä</td>
+</tr>
+<tr class="odd">
+<td><code>www_fi</code>, <code>www_se</code>, <code>www_en</code>,
+<code>telephone</code>, <code>email</code></td>
+<td>yhteystiedot</td>
+</tr>
+<tr class="even">
+<td><code>ownerclass</code></td>
+<td>omistajaluokka</td>
+</tr>
+<tr class="odd">
+<td><code>lipas_type_name</code>, <code>lipas_type_code</code></td>
+<td>Lipas-tyyppi (liikuntapaikat)</td>
+</tr>
+<tr class="even">
+<td><code>lipas_loi_type</code></td>
+<td>LOI-tyyppi (muut kohteet)</td>
+</tr>
+<tr class="odd">
+<td><code>geom</code></td>
+<td>sijainti WKT-muodossa (EPSG:3067)</td>
+</tr>
+<tr class="even">
+<td><code>x_eureffin</code>, <code>y_eureffin</code></td>
+<td>sijainti numeroina</td>
+</tr>
+<tr class="odd">
+<td><code>timestamp</code></td>
+<td>viimeisin päivityspäivä</td>
+</tr>
+<tr class="even">
+<td><code>properties</code></td>
+<td>lisäominaisuudet JSON-muodossa (Lipaksen properties-kentän
+mukaan)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reittiaineisto-virma-maaliskuu-2026">Reittiaineisto (Virma,
+maaliskuu 2026)</h2>
+<p>Reiteille lähetettiin pisteaineiston perustietojen lisäksi
+reittikohtaiset sarakkeet:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sarake</th>
+<th>Sisältö</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gid</code></td>
+<td>oma tunniste</td>
+</tr>
+<tr class="even">
+<td><code>geom</code></td>
+<td>reitin viivageometria WKT-muodossa (EPSG:3067)</td>
+</tr>
+<tr class="odd">
+<td><code>length_m</code></td>
+<td>pituus metreinä</td>
+</tr>
+<tr class="even">
+<td><code>chall_clas</code></td>
+<td>vaativuus tekstinä</td>
+</tr>
+<tr class="odd">
+<td><code>upkeeper</code></td>
+<td>ylläpitäjä</td>
+</tr>
+<tr class="even">
+<td><code>upkeepclas</code></td>
+<td>ylläpitoluokka: jatkuva / ajoittainen / satunnainen / ei ylläpitoa /
+ei tietoa</td>
+</tr>
+<tr class="odd">
+<td><code>upkeepinfo</code></td>
+<td>ylläpidon yhteystiedot</td>
+</tr>
+<tr class="even">
+<td><code>shapeestim</code></td>
+<td>reitin kunto tekstinä</td>
+</tr>
+<tr class="odd">
+<td><code>ski_route</code></td>
+<td>onko hiihtoreitti (True/False)</td>
+</tr>
+<tr class="even">
+<td><code>properties</code></td>
+<td>lisäominaisuudet JSON-muodossa (esim. esteettömyys, WC)</td>
+</tr>
+</tbody>
+</table>
+<p>Muut sarakkeet (nimet, kunta, lisätiedot, yhteystiedot,
+<code>timestamp</code>, Lipas-tyyppi) kuten pisteaineistossa.</p>
+<h1 id="tarkistuslista">Tarkistuslista</h1>
+<p><strong>Ennen lähettämistä</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Lipas-tunnus luotu ja
+muokkausoikeudet pyydetty (<code>lipasinfo@jyu.fi</code>)</label></li>
+<li><label><input type="checkbox" />Kaikki kohteet koottu yhteen
+taulukkoon</label></li>
+<li><label><input type="checkbox" />Jokaisella rivillä on yksilöllinen
+tunniste</label></li>
+<li><label><input type="checkbox" />Jokaisella kohteella on
+nimi</label></li>
+<li><label><input type="checkbox" />Kunta on täytetty ja
+tarkistettu</label></li>
+<li><label><input type="checkbox" />Jo Lipaksessa olevat kohteet
+poistettu taulukosta (kopiot)</label></li>
+<li><label><input type="checkbox" />Tyypit valittu ajantasaisesta
+Lipaksen tyyppikoodiluettelosta (xlsx)</label></li>
+<li><label><input type="checkbox" />Jokaisella rivillä on
+<code>lipas_type_code</code> <strong>tai</strong>
+<code>lipas_loi_type</code></label></li>
+<li><label><input type="checkbox" />Reiteillä ja alueilla on viiva- tai
+aluegeometria</label></li>
+<li><label><input type="checkbox" />Koordinaatit ovat ETRS-TM35FIN-
+(EPSG:3067) tai WGS84-koordinaatistossa (EPSG:4326)</label></li>
+<li><label><input type="checkbox" />Tiedosto tallennettu CSV-muodossa,
+merkistö UTF-8; ääkköset näkyvät oikein</label></li>
+</ul>
+<p><strong>Lähettäessä</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />CSV lähetetty
+<code>lipasinfo@jyu.fi</code>-osoitteeseen</label></li>
+<li><label><input type="checkbox" />Viestissä sarakkeiden kuvaukset ja
+käytetty koordinaatisto</label></li>
+<li><label><input type="checkbox" />Pyydetty paluutaulukko (oma tunniste
+→ Lipas-tunniste)</label></li>
+</ul>
+<p><strong>Tuonnin jälkeen</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Vedokset löytyvät kartalta (Rajaa
+hakua → Tila → Vedos)</label></li>
+<li><label><input type="checkbox" />Rivimäärä täsmää: kaikki rivit
+tuotu, puuttuvat selvitetty</label></li>
+<li><label><input type="checkbox" />Kunta, tyyppi ja sijainti
+tarkistettu jokaiselta kohteelta</label></li>
+<li><label><input type="checkbox" />Väliaikaiset geometriat ja “NIMI
+PUUTTUU” -nimet korjattu</label></li>
+<li><label><input type="checkbox" />Kuvat ja puuttuvat tiedot
+lisätty</label></li>
+<li><label><input type="checkbox" />Kohteiden tila muutettu vedoksesta
+toiminnassa olevaksi</label></li>
+<li><label><input type="checkbox" />Lipas-tunnisteet tallennettu omaan
+aineistoon</label></li>
+<li><label><input type="checkbox" />Jatkossa kohteita ylläpidetään
+suoraan Lipaksessa</label></li>
+<li><label><input type="checkbox" />Lipaksen käyttöohjeet luettu;
+tarvittaessa ilmoittauduttu Lipas-koulutukseen</label></li>
+</ul>
+<h1 id="erityishuomiot">Erityishuomiot</h1>
+<h2
+id="kaksisuuntainen-ylläpito-oma-järjestelmä-tietolähteenä">Kaksisuuntainen
+ylläpito: oma järjestelmä tietolähteenä</h2>
+<p>Suositus on, että siirron jälkeen kohteita ylläpidetään <strong>vain
+Lipaksessa</strong>. Joskus organisaation on kuitenkin pidettävä oma
+järjestelmänsä (esim. kunnan paikkatietokanta tai karttapalvelu)
+ensisijaisena tietolähteenä, ja tietoja päivitetään usein. Silloin
+muutoksia voi syntyä kummallakin puolella: omassa järjestelmässä ja
+Lipaksessa (esim. Lipas-ylläpito tai toinen käyttäjä korjaa kohdetta).
+Tähän tarvitaan aikaleimoihin perustuva toimintatapa.</p>
+<p>Tekniset mahdollisuudet:</p>
+<ul>
+<li><strong>Lipaksesta omaan järjestelmään (luku):</strong> Lipaksen
+avoin rajapinta (<a href="https://api.lipas.fi"
+class="uri">https://api.lipas.fi</a>) palauttaa kohteet ja niiden
+muokkausajan. Sen avulla voi hakea vain tietyn ajankohdan jälkeen
+muuttuneet kohteet. Esimerkiksi Virma hakee Lipaksen muutokset
+automaattisesti joka yö (<a
+href="https://github.com/Lounaispaikka/virma_lipas">virma_lipas</a>).
+Vedoksia ei tuoda, vaan kohde näkyy vasta, kun se on julkaistu
+Lipaksessa.</li>
+<li><strong>Omasta järjestelmästä Lipakseen (kirjoitus):</strong>
+Lipaksessa <strong>ei ole avointa rajapintaa tietojen
+muuttamiseen</strong>. Omassa järjestelmässä tehdyt muutokset on vietävä
+Lipakseen käsin Lipaksen käyttöliittymässä, tai suurempina erinä uutena
+massasiirtona.</li>
+</ul>
+<p>Toimintatapa (ks. myös <a
+href="https://github.com/Lounaispaikka/digiretki_to_lipas">digiretki_to_lipas</a>-dokumentaatio):</p>
+<ol type="1">
+<li>Lisää omaan aineistoon sarakkeet <code>lipas_id</code> (vastaava
+Lipas-tunniste), <code>lipas_checked</code> (milloin kohde viimeksi
+tarkistettiin Lipaksen kanssa) ja <code>last_modif</code> (milloin
+kohdetta viimeksi muutettiin omassa järjestelmässä).</li>
+<li>Tee säännöllisesti (esim. kuukausittain tai neljännesvuosittain):
+<ol type="a">
+<li><strong>Uudet kohteet:</strong> <code>lipas_id</code> on tyhjä →
+lisää kohde Lipakseen.</li>
+<li><strong>Omat muutokset:</strong> <code>last_modif</code> on uudempi
+kuin <code>lipas_checked</code> → päivitä kohde käsin Lipaksessa ja
+päivitä <code>lipas_checked</code>.</li>
+<li><strong>Lipaksen muutokset:</strong> hae rajapinnasta edellisen
+tarkistuksen jälkeen muuttuneet kohteet ja päivitä ne omaan
+järjestelmään.</li>
+<li><strong>Ristiriidat:</strong> jos kohdetta on muutettu molemmissa
+edellisen tarkistuksen jälkeen, ratkaise käsin, kumpi tieto on
+oikea.</li>
+</ol></li>
+<li>Mitä useammin päivityksiä tulee, sitä enemmän käsityötä. Siksi
+kannattaa harkita, voisiko Lipas olla ensisijainen tietolähde ja oma
+järjestelmä lukea tiedot Lipaksesta automaattisesti, kuten Virma nykyään
+tekee.</li>
+</ol>
+<p>Vaikka kohteita ylläpidettäisiin Lipaksessa, voit edelleen pitää
+omia, vain sisäiseen käyttöön tarkoitettuja lisätietoja omassa
+taulukossasi tai järjestelmässäsi. Kohteet yhdistetään Lipakseen
+Lipas-tunnisteen avulla, esimerkiksi:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nimi</th>
+<th>Sisäisen ylläpidon puhelinnumero</th>
+<th>Lipas-tunniste</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.lipas.fi/liikuntapaikat/618379">Juntolan
+laavu</a></td>
+<td>+358 1234678</td>
+<td>618379</td>
+</tr>
+</tbody>
+</table>
+<p>Tällöin julkiset tiedot (sijainti, kuvaus, palvelut) pysyvät yhdessä
+paikassa Lipaksessa, ja omaan taulukkoon jäävät vain tiedot, joita ei
+haluta julkaista, kuten huoltajien yhteystiedot tai huoltohistoria.</p>
+<h2 id="kunta-ja-kuntarajat">Kunta ja kuntarajat</h2>
+<p>Jokaisella Lipas-kohteella on <strong>yksi kunta</strong>, ja
+tavalliset muokkausoikeudet (<em>Kuntakäyttäjä</em>) myönnetään
+kunnittain. Kunta kannattaa siksi tarkistaa jokaiselta tuodulta
+kohteelta.</p>
+<ul>
+<li><strong>Virheellinen kunta tuonnissa.</strong> Digiretki-hankkeen
+ensimmäisessä siirrossa kolmen kunnan (Marttila, Mynämäki, Oripää)
+kohteet saivat virheellisesti kunnaksi Paraisen, vaikka lähtöaineisto
+oli oikein. Väärään kuntaan merkittyä kohdetta ei näe oman kunnan
+rajauksella, eikä sitä voi muokata oman kunnan oikeuksilla.</li>
+<li><strong>Kuntarajan ylittävät reitit.</strong> Usean kunnan alueelle
+ulottuva reitti kirjataan Lipaksessa yhdelle kunnalle. Lipaksessa olevia
+reittejä on käsitelty eri tavoin: osa on katkaistu kuntarajalla omiksi
+kohteikseen, osa ei, ja joistakin on tehty kuntien välisiä sopimuksia.
+Sovi naapurikunnan kanssa, kumpi kunta ylläpitää reittiä, ennen kuin
+lähetät aineiston. Toisen kunnan kohteen muokkaamiseen voi pyytää
+kohdekohtaisen oikeuden (<em>Paikkakäyttäjä</em>) osoitteesta
+<code>lipasinfo@jyu.fi</code>.</li>
+<li><strong>Esimerkki: Kuhankuonon retkeilyreitistö.</strong> Usean
+kunnan alueelle ulottuva reitistö on jaettu Lipaksessa yli 20
+osareitiksi. Kukin osareitti on kirjattu yhdelle kunnalle (mm. Pöytyä,
+Rusko, Raisio, Nousiainen, Masku), ja kaikilla on yhteinen nimen alku,
+esim. <a href="https://www.lipas.fi/liikuntapaikat/619672">Kuhankuonon
+retkeilyreitistö – Kangenmiekan kierros</a> (Rusko) ja <a
+href="https://www.lipas.fi/liikuntapaikat/96405">Kuhankuonon
+retkeilyreitistö – Kullaanpolku</a> (Raisio). Reitistön näyttämistä
+yhtenä kokonaisuutena Luontoon.fi:ssä selvitettiin Metsähallituksen
+kanssa syksyllä 2026. Aluekohteena kartalle tulisi tarkoituksettomia
+viivoja, piilotettu virtuaalikohde vaatisi tilapäisiä muutoksia
+Luontoon.fi-palveluun, ja ilman kokonaisuutta reitistö hahmottuu vain
+nimien kautta. Kokouksessa päätettiin testata aluegeometrian
+piilottamista. Pysyvä ratkaisu olisi reitistö-ominaisuus
+Luontoon.fi-palvelussa; se on Metsähallituksen kehityslistalla, mutta
+aikataulu ei ole tiedossa.</li>
+</ul>
+<h2 id="kohteiden-näyttäminen-omilla-verkkosivuilla">Kohteiden
+näyttäminen omilla verkkosivuilla</h2>
+<ul>
+<li>Lipakseen julkaistut kohteet näkyvät Luontoon.fi-palvelussa noin
+parin päivän viiveellä.</li>
+<li>Omalta sivulta voi <strong>linkittää</strong> kohteen
+Luontoon.fi-sivulle, esim. <a
+href="https://www.luontoon.fi/fi/kohteet/kurjenrahkan-kansallispuisto"
+class="uri">https://www.luontoon.fi/fi/kohteet/kurjenrahkan-kansallispuisto</a>.</li>
+<li>Oman kartan voi rakentaa Lipaksen avoimen datan varaan (rajapinta
+tai WFS-palvelu). Esimerkiksi Virma-kartta näyttää Lipaksen tiedot. Tämä
+vaatii teknistä osaamista.</li>
+</ul>
+<h2 id="luontoon.fi-ulkoilutietopalvelu-tiedot">Luontoon.fi:
+Ulkoilutietopalvelu-tiedot</h2>
+<p>Lipaksen perustiedot (nimi, tyyppi, sijainti, yhteystiedot) eivät
+yksin riitä hyvään Luontoon.fi-sivuun. Luontoon.fi:n esittelyteksti,
+kuvat, säännöt ja saapumisohjeet tulevat Lipas-kohteen
+<strong>Ulkoilutietopalvelu</strong>-välilehdeltä (UTP). Välilehti näkyy
+vain retkeily- ja ulkoilutyypeillä ja vain käyttäjille, joilla on
+<em>UTP-käyttäjä</em>-oikeus. Lisätietoja oikeuden saamisesta:
+<code>lipasinfo@jyu.fi</code>. Esimerkki välilehdestä on <a
+href="#fig-utp">kuva 7</a>.</p>
+<figure id="fig-utp">
+<img src="kuvat/lipas_utp.png" style="width:75.0%"
+alt="Lipas-kohteen Ulkoilutietopalvelu-välilehti (Senatsbergetin laavu, Kemiönsaari). Teksti näkyy Luontoon.fi:ssä sellaisenaan." />
+<figcaption>Kuva 7: Lipas-kohteen Ulkoilutietopalvelu-välilehti
+(Senatsbergetin laavu, Kemiönsaari). Teksti näkyy Luontoon.fi:ssä
+sellaisenaan.</figcaption>
+</figure>
+<p>Ulkoilutietopalvelu-välilehden kentät vaihtelevat lajeittain
+(retkeily ja ulkoilu, pyöräily, melonta, kalastus sekä muut kohteet,
+kuten laavut ja tulipaikat). Kenttien täyttöön on valmiit ohjeet
+Lipaksen <a
+href="https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/ohjeet-palvelun-kayttoon-ja-tietomalli">ohjesivulla</a>
+kohdassa <em>LIPAS-tiedonsyöttö kansalliseen ulkoilutietopalveluun
+(luontoon.fi)</em>:</p>
+<ul>
+<li><strong>Sisällönsyötön yleisohje</strong> (Metsähallituksen
+sisältöohje Lipas-käyttäjille). Ohje näyttää, mikä Lipaksen kenttä
+vastaa mitäkin kohtaa Luontoon.fi-sivulla.</li>
+<li><strong>Lajikohtaiset ohjeet</strong> pyöräilyyn, melontaan ja
+vapaa-ajan kalastukseen.</li>
+<li><strong>Ohjevideot</strong> <a
+href="https://www.youtube.com/channel/UC-QFmRIY1qYPXX79m23JC4g">Lipasinfon
+YouTube-kanavalla</a>.</li>
+</ul>
+<p>Huomaa erityisesti, että vain <em>Aktiivinen</em>-tilaiset UTP-tiedot
+siirtyvät eteenpäin. <em>Luonnos</em>-tilaiset eivät näy
+Luontoon.fi:ssä.</p>
+<p>Jokainen kohde saa Luontoon.fi:ssä oman sivunsa, ja esimerkiksi
+laavut näkyvät lisäksi alueen tai reitin kartalla. Sivun osoite päättyy
+kohteen Lipas-tunnisteeseen, joten saman kohteen löytää molemmista
+palveluista:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kohde</th>
+<th>Lipas</th>
+<th>Luontoon.fi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Haunisten ulkoilualue (alue, Raisio)</td>
+<td><a href="https://www.lipas.fi/liikuntapaikat/619903">619903</a></td>
+<td><a
+href="https://www.luontoon.fi/fi/kohteet/haunisten-ulkoilualue-raisio-619903">Luontoon.fi-sivu</a></td>
+</tr>
+<tr class="even">
+<td>Senatsbergetin laavu (piste, Kemiönsaari)</td>
+<td><a href="https://www.lipas.fi/liikuntapaikat/601532">601532</a></td>
+<td><a
+href="https://www.luontoon.fi/fi/palvelut/senatsbergetin-laavu-kemionsaari-601532">Luontoon.fi-sivu</a></td>
+</tr>
+<tr class="odd">
+<td>Senatsberget hyvinvointipolku (reitti, Kemiönsaari)</td>
+<td><a href="https://www.lipas.fi/liikuntapaikat/524904">524904</a></td>
+<td><a
+href="https://www.luontoon.fi/fi/reitit/senatsberget-hyvinvointipolku-kemionsaari-524904">Luontoon.fi-sivu</a></td>
+</tr>
+<tr class="even">
+<td>Tuorlan esteetön luontopolku (reitti, Kaarina)</td>
+<td><a href="https://www.lipas.fi/liikuntapaikat/605793">605793</a></td>
+<td><a
+href="https://www.luontoon.fi/fi/reitit/tuorlan-esteeton-luontopolku-kaarina-605793">Luontoon.fi-sivu</a></td>
+</tr>
+</tbody>
+</table>
+<p>Digiretki-hankkeen massasiirroissa UTP-tietoja ei siirretty. Ne
+täytetään Lipaksen käyttöliittymässä kohteiden julkaisun jälkeen.</p>
+<h2 id="kuvat-ja-lisenssi">Kuvat ja lisenssi</h2>
+<p>Luontoon.fi:ssä näkyvät kuvat lisätään Lipas-kohteen
+Ulkoilutietopalvelu-välilehdellä. Jokaiselle kuvalle annetaan
+kuvateksti, alt-teksti ja tekijänoikeustiedot (kuvaaja, lähde, lisenssi
+ja päivämäärä, jos tiedossa). Tarkemmat ohjeet ovat edellä mainitussa
+sisällönsyötön yleisohjeessa. Kuvan lisäysikkuna näkyy <a
+href="#fig-utp-valokuva">kuvassa 8</a>.</p>
+<figure id="fig-utp-valokuva">
+<img src="kuvat/lipas_utp_valokuva.png" style="width:55.0%"
+alt="Ulkoilutietopalvelu-välilehti → Valokuvat → Lisää valokuva. Kuvateksti, alt-teksti ja tekijänoikeustiedot ovat pakollisia." />
+<figcaption>Kuva 8: Ulkoilutietopalvelu-välilehti → Valokuvat → Lisää
+valokuva. Kuvateksti, alt-teksti ja tekijänoikeustiedot ovat
+pakollisia.</figcaption>
+</figure>
+<p><strong>Lisenssi.</strong> Lipaksen käyttöehtojen mukaan
+Lipas-tietokantaan tallennettu aineisto on avointa ja vapaasti
+käytettävissä <strong>CC BY 4.0</strong> (Nimeä) -lisenssillä.
+Käyttöehdot rajaavat lisenssin ulkopuolelle vain kolmansien osapuolten
+julkaisemat kuvat, jotka <em>eivät sijaitse</em> Lipas-järjestelmässä.
+Lipakseen ladatut kuvatiedostot kuitenkin sijaitsevat järjestelmässä.
+Tästä syystä kannattaa varmistua, julkaiseeko Lipas myös ladatut kuvat
+CC BY 4.0 -lisenssillä, vaikka kuvan omistaja olisi antanut kuvalle
+suppeamman käyttöoikeuden. Lisäksi tiedot lisäävä käyttäjä vastaa
+käyttöehtojen mukaan siitä, ettei aineisto loukkaa kolmannen osapuolen
+tekijänoikeuksia. Digiretki-projektissa kuvia tiputettiin valitettavasti
+sen mukaan Lipas-datasta, löytyikö/tavoitettiinko tekijää ja/tai
+lisenssitietoja alkuperäisestä kuvasta.</p>
+<p>Vinkit:</p>
+<ul>
+<li>Lisää vain kuvia, joihin organisaatiollasi on oikeudet, ja merkitse
+kuvaaja ja lähde tekijänoikeustietoihin.</li>
+<li>Jos kuvan käyttöoikeus on rajattu (esim. vain omille
+verkkosivuille), varmista lisenssin vaikutus ensin Lipas-ylläpidolta
+(<code>lipasinfo@jyu.fi</code>).</li>
+<li>Digiretki-hankkeen massasiirroissa kuvia ei siirretty. Ne lisätään
+Lipaksessa käsin kohteiden julkaisun jälkeen. Tekoälyn automaatio voi
+tähän kyetä, mutta käyttäjä on lopuksi edelleen vastuussa kuvien
+oikeellisuudesta ja lisenssistä.</li>
+</ul>
+<div class="loppu">
+<p><em>Ohje on laadittu Digitaalisen retkeilydatan yhteentoimivuuden
+kehittäminen (<a
+href="https://tt.utu.fi/sweng/digiretki-fi/">Digiretki</a>) -hankkeessa
+(Turun yliopisto, Lounaistieto / Varsinais-Suomen liitto). Kiitos
+Lipas-ylläpidolle (Jyväskylän yliopisto) aineistojen tuonnista ja
+Metsähallitukselle ohjauksesta.</em></p>
+<p><em>Tekoälyn käyttö: ohjeen tekstin, kaavion ja kuvien laatimisessa
+on käytetty generatiivista tekoälyä (Claude, Anthropic). Tekijä on
+lukenut tekoälyn tuottaman tekstin, varmistanut sen oikeellisuuden ja
+vastaa ohjeen sisällöstä.</em></p>
+<p><img src="kuvat/eu.png" style="width:45.0%"
+alt="Euroopan unionin osarahoittama" /> </p>
+</div>
+</body>
+</html>

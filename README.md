@@ -1,5 +1,9 @@
 # Digiretki — Data Transfer Solution
 
+<a href="https://lounaispaikka.github.io/digiretki_to_lipas/"><img src="docs/kuvat/ohje_painike.png" alt="Ohje: Retkeilykohteiden massatiedonsiirto Lipakseen – avaa ohje" width="100%"></a>
+
+**Ohje kohteiden ylläpitäjille (suomeksi):** Retkeilykohteiden massatiedonsiirto Lipakseen – [**HTML**](https://lounaispaikka.github.io/digiretki_to_lipas/) | [**PDF**](https://lounaispaikka.github.io/digiretki_to_lipas/massatiedonsiirto.pdf) – how municipalities and associations can submit their outdoor sites to Lipas as a bulk CSV transfer, no programming needed.
+
 A reusable geodata point and route information transfer pipeline for submitting new places to the [lipas.fi](https://lipas.fi/) national database (with deduplication) for further inclusion in the [luontoon.fi](https://luontoon.fi/) national outdoor recreation portal.
 
 We have used this solution to transfer the dataset of [Virma](https://virma.fi/) to [Lipas](https://lipas.fi/) semi-automatically. Hopefully it can be of use for your organization. The target audience of this repository are GIS-developers and it is not usable without knowledge about Python programming, NLP, GIS geodata and Jupyter Notebooks. 
