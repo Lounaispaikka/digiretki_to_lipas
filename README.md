@@ -2,7 +2,7 @@
 
 <a href="https://lounaispaikka.github.io/digiretki_to_lipas/"><img src="docs/kuvat/ohje_painike.png" alt="Ohje: Retkeilykohteiden massatiedonsiirto Lipakseen – avaa ohje" width="100%"></a>
 
-**Ohje kohteiden ylläpitäjille (suomeksi):** Retkeilykohteiden massatiedonsiirto Lipakseen – [**HTML**](https://lounaispaikka.github.io/digiretki_to_lipas/) | [**PDF**](https://lounaispaikka.github.io/digiretki_to_lipas/massatiedonsiirto.pdf) – how municipalities and associations can submit their outdoor sites to Lipas as a bulk CSV transfer, no programming needed.
+**Ohje kohteiden ylläpitäjille (suomeksi):** Retkeilykohteiden massatiedonsiirto Lipakseen – [**HTML**](https://lounaispaikka.github.io/digiretki_to_lipas/) | [**PDF**](https://lounaispaikka.github.io/digiretki_to_lipas/massatiedonsiirto.pdf) – how municipalities and associations can submit their outdoor sites to Lipas as a bulk transfer.
 
 A reusable geodata point and route information transfer pipeline for submitting new places to the [lipas.fi](https://lipas.fi/) national database (with deduplication) for further inclusion in the [luontoon.fi](https://luontoon.fi/) national outdoor recreation portal.
 
